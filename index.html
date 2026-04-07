@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>RushEats · Tu delivery rápido</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "w7t31kw2xx");
+  </script>
+</head>
+<body>
+  <div class="app">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">
+          <div class="logo-icon">🍔</div>
+          <h1>RushEats</h1>
+        </div>
+        <div class="steps" id="steps">
+          <div class="step active" data-step="1">
+            <span class="step-number">1</span>
+            <span class="step-label">Menú</span>
+          </div>
+          <div class="step" data-step="2">
+            <span class="step-number">2</span>
+            <span class="step-label">Carrito</span>
+          </div>
+          <div class="step" data-step="3">
+            <span class="step-number">3</span>
+            <span class="step-label">Datos</span>
+          </div>
+          <div class="step" data-step="4">
+            <span class="step-number">4</span>
+            <span class="step-label">Confirmar</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+      <!-- PASO 1: MENÚ DE PRODUCTOS -->
+      <div id="step-menu" class="panel active">
+        <div class="panel-header">
+          <h2>🍕 Nuestros platos</h2>
+          <p class="muted">Elegí lo que más te guste</p>
+        </div>
+        <div class="filters">
+          <button class="filter-btn active" data-category="all">Todos</button>
+          <button class="filter-btn" data-category="pizza">Pizza</button>
+          <button class="filter-btn" data-category="burger">Hamburguesas</button>
+          <button class="filter-btn" data-category="asian">Asiática</button>
+          <button class="filter-btn" data-category="drink">Bebidas</button>
+        </div>
+        <div id="products-grid" class="products-grid"></div>
+      </div>
+
+      <!-- PASO 2: CARRITO / RESUMEN -->
+      <div id="step-cart" class="panel">
+        <div class="panel-header">
+          <h2>🛒 Tu pedido</h2>
+          <p class="muted">Revisá y ajustá cantidades</p>
+        </div>
+        <div id="cart-items" class="cart-items">
+          <div class="empty-cart-message">Tu carrito está vacío</div>
+        </div>
+        <div class="cart-summary">
+          <div class="summary-line">
+            <span>Subtotal</span>
+            <span id="subtotal">$0.00</span>
+          </div>
+          <div class="summary-line">
+            <span>Envío</span>
+            <span id="shipping">$3.99</span>
+          </div>
+          <div class="summary-line total">
+            <span>Total</span>
+            <span id="total">$3.99</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PASO 3: FORMULARIO DE DATOS -->
+      <div id="step-data" class="panel">
+        <div class="panel-header">
+          <h2>📋 Datos de entrega</h2>
+          <p class="muted">Completá para recibir tu pedido</p>
+        </div>
+        <form id="delivery-form" class="delivery-form">
+          <div class="form-group">
+            <label for="name">Nombre completo</label>
+            <input type="text" id="name" name="name" required placeholder="Juan Pérez">
+          </div>
+          <div class="form-group">
+            <label for="address">Dirección</label>
+            <input type="text" id="address" name="address" required placeholder="Calle y número">
+          </div>
+          <div class="form-group">
+            <label for="phone">Teléfono</label>
+            <input type="tel" id="phone" name="phone" required placeholder="11 1234-5678">
+          </div>
+          <div class="form-group">
+            <label for="notes">Notas (opcional)</label>
+            <textarea id="notes" rows="2" placeholder="Ej: piso, departamento, etc."></textarea>
+          </div>
+        </form>
+      </div>
+
+      <!-- PASO 4: CONFIRMACIÓN FINAL -->
+      <div id="step-confirm" class="panel panel-center">
+        <div class="confirm-icon">🎉</div>
+        <h2>¡Pedido confirmado!</h2>
+        <p id="confirm-message" class="confirm-message">Gracias por tu compra</p>
+        <button class="btn btn-primary" id="new-order-btn">Hacer nuevo pedido</button>
+      </div>
+    </main>
+
+    <!-- FOOTER / BOTONES DE NAVEGACIÓN -->
+    <footer class="footer">
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" id="back-btn" style="display: none;">← Volver</button>
+        <button class="btn btn-primary" id="next-btn">Continuar →</button>
+      </div>
+      <small>RushEats · Comida rápida, entrega más rápida</small>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
